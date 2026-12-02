@@ -12,7 +12,7 @@ export default function UserFormScreen({route,navigation}:Props){
  function update<K extends keyof typeof blank>(key:K,value:(typeof blank)[K]){setForm(old=>({...old,[key]:value}));}
  async function handleSave(){
   if(!form.name.trim()||!form.email.trim()||!form.username.trim()||(!existing&&!form.password)){Alert.alert('Campos obrigatórios','Preencha nome, e-mail, usuário e senha.');return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email)){Alert.alert('E-mail inválido','Informe um endereço válido.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)){Alert.alert('E-mail inválido','Informe um endereço válido.');return;}
   setSaving(true);try{const users=await getUsers();const duplicate=users.find(u=>u.username.toLowerCase()===form.username.trim().toLowerCase()&&u.id!==existing?.id);if(duplicate){Alert.alert('Usuário existente','Já existe esse nome de usuário.');return;}
    const next:AppUser={id:existing?.id??'user-'+Date.now(),name:form.name.trim(),email:form.email.trim(),username:form.username.trim(),password:form.password||existing?.password||'',role:form.role,status:form.status};
    await saveUsers(existing?users.map(u=>u.id===existing.id?next:u):[...users,next]);Alert.alert('Sucesso',existing?'Usuário atualizado.':'Usuário cadastrado.',[{text:'OK',onPress:()=>navigation.goBack()}]);
